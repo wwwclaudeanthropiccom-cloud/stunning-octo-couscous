@@ -1,0 +1,9 @@
+# LLM LAB — recovered project snapshot
+
+Partial recovery only. This commit contains the recovered Mushroom training script and UCI Wine training report. The original retention module, SQLite registry, Iris/Breast Cancer/Diabetes artifacts, and complete datasets were not available in the prior-chat File Library during this recovery. Nothing missing has been fabricated.
+
+## Mushroom experiment
+
+Install dependencies with `pip install -r requirements.txt`, then run `python training/mushroom/train_mushroom_model.py`. The script fetches UCI dataset 73, trains a Random Forest pipeline, prints evaluation metrics, and saves `mushroom_random_forest.joblib` locally. Educational use only; never use it to determine whether a real mushroom is safe to eat.
+
+See [RECOVERY_STATUS.md](RECOVERY_STATUS.md) for provenance and outstanding files.

@@ -1,0 +1,23 @@
+{
+  "dataset": "UCI Wine cultivar classification (not Wine Quality)",
+  "rows": 178,
+  "features": 13,
+  "classes": ["class_0", "class_1", "class_2"],
+  "missing_values": 0,
+  "duplicates": 0,
+  "holdout_test_size": 45,
+  "holdout_accuracy": 1.0,
+  "five_fold_cv_accuracy_mean": 0.9830158730158731,
+  "five_fold_cv_accuracy_std": 0.022779851683695552,
+  "top_features": {
+    "flavanoids": 0.1758046131854001,
+    "color_intensity": 0.15147301013421996,
+    "proline": 0.13814212612810528,
+    "hue": 0.11811965325597247,
+    "alcohol": 0.10711860600310981,
+    "od280/od315_of_diluted_wines": 0.09901187467510379,
+    "total_phenols": 0.05125857473641671,
+    "magnesium": 0.038729208907122364
+  },
+  "random_state": 42
+}
