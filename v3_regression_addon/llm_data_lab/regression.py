@@ -45,7 +45,7 @@ def make_pipeline(X: pd.DataFrame, model_name: str):
         if model_name == "Ridge":
             steps.append(("scale", StandardScaler()))
         transformers.append(("numeric", Pipeline(steps), numeric))
-    pre = ColumnTransformer(transformers)
+    pre = ColumnTransformer(transformers, sparse_threshold=0.0)
     estimators = {
         "Random Forest": RandomForestRegressor(n_estimators=300, random_state=42, n_jobs=-1),
         "Extra Trees": ExtraTreesRegressor(n_estimators=300, random_state=42, n_jobs=-1),
