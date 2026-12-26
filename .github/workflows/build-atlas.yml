@@ -16,6 +16,10 @@ jobs:
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
+        with:
+          # Always build the current branch tip. This avoids checking out a
+          # transient event SHA if several file commits land in quick succession.
+          ref: main
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
