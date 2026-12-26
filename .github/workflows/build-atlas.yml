@@ -38,6 +38,10 @@ jobs:
         run: python training/export_datasets.py
       - name: Train baseline models and register experiments
         run: python training/train_all.py
+      - name: Verify datasets, models, report, and retention registry
+        run: python -m atlas.verify
+      - name: Run Atlas regression tests
+        run: python -m unittest discover -s tests -v
       - name: Commit generated datasets, models, reports, and Atlas registry
         env:
           GH_TOKEN: ${{ github.token }}
