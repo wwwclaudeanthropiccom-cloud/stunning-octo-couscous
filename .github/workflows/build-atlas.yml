@@ -39,11 +39,14 @@ jobs:
       - name: Train baseline models and register experiments
         run: python training/train_all.py
       - name: Commit generated datasets, models, reports, and Atlas registry
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           git add data/raw/*.csv data/raw/manifest.json models/*.joblib reports/atlas_training_report.json atlas/retention.sqlite3
           if git diff --cached --quiet; then
             echo "No generated changes to commit."
           else
             git commit -m "Generate datasets and train Atlas baseline experiments"
-            git push origin HEAD:main
+            AUTH="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+            git -c http.extraheader="AUTHORIZATION: basic $AUTH" push origin HEAD:main
           fi
