@@ -1,0 +1,72 @@
+{
+  "project": "LLM LAB / Atlas",
+  "method": "80/20 holdout; random_state=42; RandomForest baseline",
+  "experiments": [
+    {
+      "dataset": "breast_cancer_wisconsin_diagnostic",
+      "task": "classification",
+      "rows": 569,
+      "features": 30,
+      "target": "target",
+      "metrics": {
+        "accuracy": 0.9385964912280702,
+        "f1_weighted": 0.9387429907553746
+      },
+      "model_path": "models/breast_cancer_wisconsin_diagnostic.joblib",
+      "dataset_sha256": "75a1d74a59df9cb0a78ecc0a36085bf8a85239557f178d3b8d758e88b26416e1"
+    },
+    {
+      "dataset": "diabetes",
+      "task": "regression",
+      "rows": 442,
+      "features": 10,
+      "target": "target",
+      "metrics": {
+        "mae": 44.547595505617984,
+        "rmse": 54.6405360692278,
+        "r2": 0.436484962370415
+      },
+      "model_path": "models/diabetes.joblib",
+      "dataset_sha256": "f16718c1e6602b419193b9a023dbe278ae7f85ff343158813d7040a9f7512dec"
+    },
+    {
+      "dataset": "iris",
+      "task": "classification",
+      "rows": 150,
+      "features": 4,
+      "target": "target",
+      "metrics": {
+        "accuracy": 0.9333333333333333,
+        "f1_weighted": 0.9333333333333333
+      },
+      "model_path": "models/iris.joblib",
+      "dataset_sha256": "0ba79ae755c686ee02dfe1d2943772a46ded2433c4fde6dd7ad3b01c41ff5d3d"
+    },
+    {
+      "dataset": "mushroom",
+      "task": "classification",
+      "rows": 8124,
+      "features": 22,
+      "target": "poisonous",
+      "metrics": {
+        "accuracy": 1.0,
+        "f1_weighted": 1.0
+      },
+      "model_path": "models/mushroom.joblib",
+      "dataset_sha256": "0479d653aaaed91545a90364ddd8604f3fb64bd5db3b9d648fe81ab62f9bf887"
+    },
+    {
+      "dataset": "wine_cultivar",
+      "task": "classification",
+      "rows": 178,
+      "features": 13,
+      "target": "target",
+      "metrics": {
+        "accuracy": 1.0,
+        "f1_weighted": 1.0
+      },
+      "model_path": "models/wine_cultivar.joblib",
+      "dataset_sha256": "cd80158fad3d1e203d61dae42242620b02dd5f918e637b5f08381e39e7cf5204"
+    }
+  ]
+}
