@@ -7,3 +7,8 @@ Partial recovery only. This commit contains the recovered Mushroom training scri
 Install dependencies with `pip install -r requirements.txt`, then run `python training/mushroom/train_mushroom_model.py`. The script fetches UCI dataset 73, trains a Random Forest pipeline, prints evaluation metrics, and saves `mushroom_random_forest.joblib` locally. Educational use only; never use it to determine whether a real mushroom is safe to eat.
 
 See [RECOVERY_STATUS.md](RECOVERY_STATUS.md) for provenance and outstanding files.
+
+
+## v3 regression extension
+
+A separate, tested regression add-on is available in [`v3_regression_addon/`](v3_regression_addon/). It adds Random Forest, Extra Trees, Ridge, and Histogram Gradient Boosting regression workflows with MAE/RMSE/R², cross-validation, dataset fingerprints, model serialization, JSON reports, and a SQLite experiment table. See its README for installation and integration notes.
