@@ -102,6 +102,33 @@ class ExperimentConnectorTests(unittest.TestCase):
             self.assertTrue(all(not report.execution_performed for report in reports))
             with sqlite3.connect(path) as db:
                 self.assertEqual(db.execute("SELECT COUNT(*) FROM regression_experiments").fetchone()[0], 2)
+    def test_current_atlas_registry_schema_flows_into_runtime(self):
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "retention.sqlite3"
+            with sqlite3.connect(path) as db:
+                db.execute("""CREATE TABLE experiments (
+                    dataset TEXT PRIMARY KEY, task TEXT NOT NULL, rows INTEGER NOT NULL,
+                    features INTEGER NOT NULL, target TEXT NOT NULL, metrics_json TEXT NOT NULL,
+                    model_path TEXT NOT NULL, dataset_sha256 TEXT NOT NULL)""")
+                db.executemany("INSERT INTO experiments VALUES (?, ?, ?, ?, ?, ?, ?, ?)", [
+                    ("iris", "classification", 150, 4, "target",
+                     json.dumps({"accuracy": 0.93, "f1_weighted": 0.93}),
+                     "models/iris.joblib", "d" * 64),
+                    ("diabetes", "regression", 442, 10, "target",
+                     json.dumps({"mae": 44.5, "rmse": 54.6, "r2": 0.44}),
+                     "models/diabetes.joblib", "e" * 64),
+                ])
+            runtime = AtlasRuntime(MetacognitiveLedger("Atlas"))
+            reports = runtime.review_experiment_registry(str(path), limit=10)
+            self.assertEqual(len(reports), 2)
+            self.assertIn("iris", reports[0].reflection["topic"])
+            self.assertIn("RandomForestClassifier", reports[0].reflection["initial_conclusion"])
+            self.assertIn("diabetes", reports[1].reflection["topic"])
+            self.assertIn("RandomForestRegressor", reports[1].reflection["initial_conclusion"])
+            self.assertEqual(reports[0].system_snapshot["evidence_count"], 4)
+            self.assertEqual(reports[1].system_snapshot["evidence_count"], 8)
+            with sqlite3.connect(path) as db:
+                self.assertEqual(db.execute("SELECT COUNT(*) FROM experiments").fetchone()[0], 2)
     def test_sqlite_missing_table_fails_clearly(self):
         with tempfile.TemporaryDirectory() as temp:
             path = Path(temp) / "empty.sqlite"
