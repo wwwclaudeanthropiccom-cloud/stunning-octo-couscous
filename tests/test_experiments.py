@@ -87,11 +87,11 @@ class ExperimentConnectorTests(unittest.TestCase):
                     test_rmse REAL, test_r2 REAL, cv_r2_mean REAL,
                     cv_r2_std REAL, dataset_sha256 TEXT, model_path TEXT,
                     report_path TEXT)""")
-                for name, score in (("newer", 0.91), ("older", 0.72)):
+                for name, created, score in (("newer", "2026-12-27T00:00:00Z", 0.91), ("older", "2026-12-26T00:00:00Z", 0.72)):
                     db.execute("""INSERT INTO regression_experiments VALUES
                         (?, ?, 'Demo', 'local.csv', 'Ridge', 20, 3, 'y',
                          0.4, 0.6, ?, 0.75, 0.02, ?, 'model.joblib', 'report.json')""",
-                        (name, name, score, "c" * 64))
+                        (name, created, score, "c" * 64))
             runtime = AtlasRuntime(MetacognitiveLedger("Atlas"))
             reports = runtime.review_experiment_registry(str(path), limit=2)
             self.assertEqual(len(reports), 2)
