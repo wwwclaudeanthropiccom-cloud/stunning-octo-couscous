@@ -61,6 +61,26 @@ class AtlasRuntime:
         ExperimentEvidenceConnector.attach_to_ledger(record, self.ledger)
         return self.review(record.to_reflection_input(), action, persist=persist)
 
+    def review_experiment_registry(
+        self,
+        database_path: str,
+        action: ActionProposal | None = None,
+        *,
+        limit: int = 100,
+        persist: bool = False,
+    ) -> list[AtlasRuntimeReport]:
+        """Import and review rows from the v3 SQLite registry, opened read-only.
+
+        Each returned report corresponds to one registry row. Evidence is
+        attached before reflection, so each report's snapshot includes the
+        cumulative evidence imported up to that experiment.
+        """
+        records = ExperimentEvidenceConnector.from_sqlite(database_path, limit=limit)
+        reports: list[AtlasRuntimeReport] = []
+        for record in records:
+            ExperimentEvidenceConnector.attach_to_ledger(record, self.ledger)
+            reports.append(self.review(record.to_reflection_input(), action, persist=persist))
+        return reports
     def review(
         self,
         reflection_input: ReflectionInput,
