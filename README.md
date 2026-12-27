@@ -23,4 +23,4 @@ The runtime's functional self-modeling and dialogue are not evidence of consciou
 
 ## Experiment registry integration
 
-Atlas can now import the v3 regression JSON reports and read the `regression_experiments` SQLite table in read-only mode. Use `ExperimentEvidenceConnector` to attach provenance-tagged metrics to the metacognitive ledger, or call `AtlasRuntime.review_experiment(report_path)` for a single-step report review. See [`docs/EXPERIMENT_INTEGRATION.md`](docs/EXPERIMENT_INTEGRATION.md). Classification report schemas are not yet supported by this adapter.
+Atlas can import v3 regression JSON reports and read both the current `experiments` SQLite table (classification and regression baselines) and the earlier `regression_experiments` table in read-only mode. Use `AtlasRuntime.review_experiment(report_path)` for one JSON report or `AtlasRuntime.review_experiment_registry(database_path)` to review all records from a SQLite registry. The integration tests exercise the current generated registry when it is present. See [`docs/EXPERIMENT_INTEGRATION.md`](docs/EXPERIMENT_INTEGRATION.md).
