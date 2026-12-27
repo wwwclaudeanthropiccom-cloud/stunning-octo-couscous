@@ -6,6 +6,8 @@ Files:
 - dossier.md: investigation findings, limitations, records-request priorities, and 30 source references.
 - evidence-ledger.csv: 19 structured evidence records (8 contract/corporate; 11 neurotechnology).
 - aiq-phase-contract-review.md: source-grounded review of the publicly mirrored AIQ Phase LLC DoD OTA, including the unredacted scope, IL5/SECRET/TOP SECRET headings, redactions, disputed transaction lead, and prioritized records requests.
+- targeted-justice-dossier.md: a separately qualified review of Targeted Justice, the two alleged identity links, Arizona and federal litigation, and two differently numbered nonprofit records.
+- targeted-justice-evidence-ledger.csv: 20 structured records separating court findings, party allegations, organization-published statements, IRS-derived records, and unresolved leads.
 
 Scope note: This package distinguishes public evidence of Musk-linked national-security satellite/AI contracts from separate U.S. military neurotechnology research. It does not claim a demonstrated Musk-linked mind-control program. Classified and private records remain outside the public review.
 
