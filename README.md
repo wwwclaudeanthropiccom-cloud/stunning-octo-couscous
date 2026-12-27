@@ -19,3 +19,8 @@ A separate, tested regression add-on is available in [`v3_regression_addon/`](v3
 The integrated runtime in [`atlas/runtime.py`](atlas/runtime.py) composes the metacognitive ledger, structured reflection engine, and conscience-style action screening into one auditable review report. It supports opt-in JSONL journaling and never executes proposed actions. See [`docs/ATLAS_RUNTIME.md`](docs/ATLAS_RUNTIME.md) for the API, disposition meanings, privacy notes, and scientific limitations.
 
 The runtime's functional self-modeling and dialogue are not evidence of consciousness, sentience, or subjective experience. Integration tests are in `tests/test_runtime.py`.
+
+
+## Experiment registry integration
+
+Atlas can now import the v3 regression JSON reports and read the `regression_experiments` SQLite table in read-only mode. Use `ExperimentEvidenceConnector` to attach provenance-tagged metrics to the metacognitive ledger, or call `AtlasRuntime.review_experiment(report_path)` for a single-step report review. See [`docs/EXPERIMENT_INTEGRATION.md`](docs/EXPERIMENT_INTEGRATION.md). Classification report schemas are not yet supported by this adapter.
