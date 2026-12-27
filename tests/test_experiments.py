@@ -130,6 +130,20 @@ class ExperimentConnectorTests(unittest.TestCase):
             self.assertEqual(by_dataset["iris"].system_snapshot["evidence_count"], 8)
             with sqlite3.connect(path) as db:
                 self.assertEqual(db.execute("SELECT COUNT(*) FROM experiments").fetchone()[0], 2)
+    def test_generated_atlas_registry_end_to_end_when_available(self):
+        database = Path(__file__).resolve().parents[1] / "atlas" / "retention.sqlite3"
+        if not database.is_file():
+            self.skipTest("The training workflow creates atlas/retention.sqlite3 before this test.")
+        records = ExperimentEvidenceConnector.from_sqlite(database, limit=100)
+        self.assertGreater(len(records), 0)
+        datasets = {record.dataset for record in records}
+        self.assertIn("iris", datasets)
+        self.assertIn("diabetes", datasets)
+        runtime = AtlasRuntime(MetacognitiveLedger("Atlas"))
+        reports = runtime.review_experiment_registry(str(database), limit=100)
+        self.assertEqual(len(reports), len(records))
+        self.assertEqual(reports[-1].system_snapshot["evidence_count"], 4 * len(records))
+        self.assertTrue(all(report.disposition == "reviewed_no_action_proposed" for report in reports))
     def test_sqlite_missing_table_fails_clearly(self):
         with tempfile.TemporaryDirectory() as temp:
             path = Path(temp) / "empty.sqlite"
