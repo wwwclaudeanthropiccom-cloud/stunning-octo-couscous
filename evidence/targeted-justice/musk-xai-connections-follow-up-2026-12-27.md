@@ -41,19 +41,18 @@ The July 9, 2025 “Is Elon Targeting You?” post is attributed by Substack to 
 
 **Interpretation:** This is a concrete relationship with an xAI product at the level of public use and recommendation. It is not evidence of a paid endorsement, sponsorship, special access, Musk contact, or organizational partnership. No disclosure of compensation or formal relationship was visible in the retrieved post.
 
-### 3. A Targeted Justice advisory-board-associated writer's Musk/SpaceX article
+### 3. A former Targeted Justice advisory-board member's Musk/SpaceX article
 
 - Article: “ELON MUSK, SPACE-X, & WEATHER WEAPONS”
 - URL: https://fightingmonarch.com/2023/02/04/elon-musk-space-x-weather-weapons/
 - Date shown: February 4, 2023.
-- The article is signed by the handle **“fightingmonarch”**.
-- It makes claims connecting SpaceX launches, atmospheric spirals, ionospheric heaters, and “weather weapons,” and calls Musk a “tool of the deep state.” These claims are the author's assertions and are not established by the article itself.
-- A separate February 6, 2023 Fighting Monarch post, “TARGETED JUSTICE SEEKS PRELIMINARY INJUNCTION!”, says: “As I work with Targeted Justice, on whose advisory board I serve…”
-- Targeted Justice's current board page lists **Richard Lighthouse** as an advisory-board member and links to RLighthouse.com and an Academia.edu profile.
+- The article is signed by the handle **“fightingmonarch.”**
+- A November 16, 2021 post on the same site says: “I am proud to say I recently joined the advisory board of Targeted Justice.” The author's 2023 posts again state that they serve on the board.
+- A later author biography, published September 26, 2025, identifies the Fighting Monarch author as **Timothy Shelley** and states: “For almost four years, I was a member of the advisory board” of Targeted Justice. This is a direct public self-identification by the author and resolves the identity of the writer behind the Musk/SpaceX post.
+- The 2023 article makes claims connecting SpaceX launches, atmospheric spirals, ionospheric heaters, and “weather weapons,” and calls Musk a “tool of the deep state.” These are the author's assertions and are not established by the article itself.
+- Targeted Justice's current board page lists **Richard Lighthouse** as an advisory-board member. That is a separate named person on the current page; the sources do not equate Lighthouse with Timothy Shelley.
 
-**Identity caution:** The sources reviewed do not conclusively prove that the person behind the “fightingmonarch” handle is Richard Lighthouse. The self-described advisory-board connection is clear for the writer, and the organization's page independently lists Richard Lighthouse, but the identity link should remain unverified until confirmed by a direct author profile, signed correspondence, or other primary source.
-
-**Interpretation:** This is an indirect organizational/personnel lead involving commentary about Musk and SpaceX. It does not indicate that Musk was connected to the writer or Targeted Justice. It is also notable that the 2023 article portrays Musk negatively, while the 2025 “Is Elon Targeting You?” post rejects the claim that Musk is responsible for the targeting described there. That is a difference in framing across materials, not proof of coordination.
+**Interpretation:** This is a documented personnel connection between Targeted Justice and a person who published material about Musk/SpaceX. It is not evidence that Musk was connected to Shelley or Targeted Justice. It is also notable that Shelley's 2023 article portrays Musk negatively, while the 2025 “Is Elon Targeting You?” post rejects the claim that Musk is responsible for the targeting described there. That is a difference in framing across materials, not proof of coordination.
 
 ### 4. Targeted Justice volunteer and contributor pathways
 
@@ -81,8 +80,9 @@ The July 9, 2025 “Is Elon Targeting You?” post is attributed by Substack to 
 
 | Date | Public record | What it establishes |
 |---|---|---|
-| Feb. 4, 2023 | Fighting Monarch publishes “ELON MUSK, SPACE-X, & WEATHER WEAPONS” | A writer using the Fighting Monarch handle publishes claims about Musk/SpaceX. |
-| Feb. 6, 2023 | Fighting Monarch post says author serves on Targeted Justice advisory board | The author publicly claims an advisory-board role; individual identity remains unresolved. |
+| Nov. 16, 2021 | Fighting Monarch post says author joined Targeted Justice advisory board | Author publicly claims an advisory-board role. |
+| Feb. 4, 2023 | Fighting Monarch publishes “ELON MUSK, SPACE-X, & WEATHER WEAPONS” | Timothy Shelley, identified by a later author biography, publishes claims about Musk/SpaceX. |
+| Sept. 26, 2025 | Fighting Monarch author biography identifies Timothy Shelley and says he served almost four years on Targeted Justice advisory board | Resolves the writer's identity and confirms a past advisory-board role by the author's own account. |
 | July 9, 2025 (Substack UTC timestamp July 10) | “Is Elon Targeting You?” | Targeted Justice, Inc. byline; post rejects Musk as responsible for the targeting described. |
 | July 24, 2025 | “TJ recommends SuperGrok for searches” | Targeted Justice publicly recommends SuperGrok and says it asked Grok 4 questions. |
 | Nov. 14, 2025 | FY2025 Form 990-PF submitted | Public financial summary; no specific Musk/xAI link identified in visible summary. |
@@ -91,10 +91,10 @@ The July 9, 2025 “Is Elon Targeting You?” post is attributed by Substack to 
 
 1. **Substack primary metadata/history:** an individual author ID, editor/contributor credit, publication notes, version history, or an attributable statement from the account administrator.
 2. **Text provenance:** an earlier public copy, identical passages in a Musk-authored text, or reliable document metadata showing a source. Mere similarity in tone is not enough.
-3. **Direct communications:** authenticated emails, messages, meeting records, contracts, or statements linking Musk/xAI personnel with Targeted Justice leadership about either article or the organization.
-4. **Financial evidence:** a named grant, payment, sponsorship, vendor relationship, or in-kind contribution documented in a filing, contract, or bank/accounting record.
-5. **SuperGrok relationship details:** a disclosed referral, affiliate, advertising, promotional, or commercial agreement, if one exists.
-6. **Advisory-board identity resolution:** a primary-source link between the Fighting Monarch author and a named Targeted Justice advisor, rather than an inference from overlapping claims.
+3. **Timothy Shelley / Fighting Monarch records:** confirm the dates and scope of Shelley's advisory-board service through contemporaneous Targeted Justice records or direct confirmation; distinguish this former board role from the current board roster.
+4. **Direct communications:** authenticated emails, messages, meeting records, contracts, or statements linking Musk/xAI personnel with Targeted Justice leadership about either article or the organization.
+5. **Financial evidence:** a named grant, payment, sponsorship, vendor relationship, or in-kind contribution documented in a filing, contract, or bank/accounting record.
+6. **SuperGrok relationship details:** a disclosed referral, affiliate, advertising, promotional, or commercial agreement, if one exists.
 
 ## Findings not established
 
@@ -102,10 +102,10 @@ The July 9, 2025 “Is Elon Targeting You?” post is attributed by Substack to 
 - That Musk founded, controls, funds, or directs Targeted Justice.
 - That Targeted Justice's SuperGrok recommendation was paid, sponsored, or coordinated with xAI.
 - That the claims about satellites, vircators, or weather weapons in the cited opinion pieces are true.
-- That a Targeted Justice volunteer or advisor has a hidden relationship with Musk.
+- That Timothy Shelley, Richard Lighthouse, or any other Targeted Justice volunteer/advisor has a hidden relationship with Musk.
 
 ## Research method and source quality
 
-Priority was given to the publication's own Substack metadata and text, Targeted Justice's own governance/financials/volunteer pages, and a public nonprofit filing reconstruction. The Fighting Monarch material is treated as a first-person public claim by its author, not as independent verification of the underlying allegations. Search snippets and archive results were used for discovery; consequential claims should be checked against the linked primary pages and filings.
+Priority was given to the publication's own Substack metadata and text, Targeted Justice's own governance/financials/volunteer pages, and a public nonprofit filing reconstruction. The Fighting Monarch material is treated as a first-person public claim by its author, not as independent verification of the underlying allegations. The author's own later biography identifies the handle as Timothy Shelley and describes his former advisory-board service. Search snippets and archive results were used for discovery; consequential claims should be checked against the linked primary pages and filings.
 
-**Next best step:** obtain and inspect the attached FY2025 “other income” schedule and earlier full filings; resolve the Fighting Monarch author's identity from primary sources; then search for documentary evidence of any direct xAI/Targeted Justice commercial or communications relationship.
+**Next best step:** obtain and inspect the attached FY2025 “other income” schedule and earlier full filings; verify the dates and scope of Timothy Shelley's former advisory-board service using contemporaneous organizational records; then search for documentary evidence of any direct xAI/Targeted Justice commercial or communications relationship.
