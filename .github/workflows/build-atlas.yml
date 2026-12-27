@@ -7,6 +7,7 @@ on:
       - "training/**"
       - "atlas/**"
       - "requirements.txt"
+      - "tests/**"
       - ".github/workflows/build-atlas.yml"
 permissions:
   contents: write
