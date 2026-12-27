@@ -166,6 +166,12 @@ class ExperimentEvidenceConnector:
         records = []
         for row in rows:
             fingerprint = row["dataset_sha256"]
+            if not isinstance(fingerprint, str) or len(fingerprint) != 64:
+                raise ValueError("Registry dataset_sha256 must be a 64-character hex digest")
+            try:
+                int(fingerprint, 16)
+            except ValueError as exc:
+                raise ValueError("Registry dataset_sha256 must be hexadecimal") from exc
             metrics = {
                 "test_mae": row["test_mae"],
                 "test_rmse": row["test_rmse"],
