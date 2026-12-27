@@ -153,7 +153,7 @@ An organization can publish claims about torture, human experimentation, remote 
 Likewise, a person saying they volunteered, enlisted, or were “drafted” into an alleged program is not proof that such a program exists. The underlying recruitment, consent, employer, contract, protocol, location, ethics approval, and independent corroboration would have to be established.
 
 A useful follow-up evidence test for any apparent recruitment notice is:
-1. Preserve the exact URL, date, screenshot, and full surrounding page—not just a cropped quote.
+1. Preserve the exact URL, date, screenshot, and full surrounding page—not just a cropped quote. For this lead, the February 29, 2024 Justia post is preserved as ORG-29; the user-supplied screenshot of the volunteer questionnaire is separately described as ORG-30.
 2. Identify who published it and whether it is an organization, individual, forum post, or third-party repost.
 3. Determine whether “volunteer” means advocacy labor, research interview, medical appointment, membership, or purported participation in an operation.
 4. Look for informed-consent language, protocol, ethics review, compensation, risks, withdrawal rights, and named responsible institution.
