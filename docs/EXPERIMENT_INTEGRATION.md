@@ -1,0 +1,61 @@
+# Atlas ↔ LLM Data Lab experiment integration
+
+## What is connected
+
+`atlas.experiments.ExperimentEvidenceConnector` imports experiment metadata and evaluation metrics into Atlas from:
+
+1. JSON reports written by the v3 regression runner.
+2. The v3 `regression_experiments` SQLite table, opened strictly in read-only mode.
+
+It does not load raw training rows, deserialize model artifacts, modify the database, or rerun training.
+
+## JSON report flow
+
+```python
+from atlas.experiments import ExperimentEvidenceConnector
+from atlas.metacognition import MetacognitiveLedger
+from atlas.runtime import AtlasRuntime
+
+ledger = MetacognitiveLedger("Atlas")
+record = ExperimentEvidenceConnector.from_json_report("reports/demo_rf.json")
+ExperimentEvidenceConnector.attach_to_ledger(record, ledger)
+
+runtime = AtlasRuntime(ledger)
+report = runtime.review(record.to_reflection_input())
+print(report.to_dict())
+```
+
+## SQLite registry flow
+
+```python
+from atlas.experiments import ExperimentEvidenceConnector
+
+records = ExperimentEvidenceConnector.from_sqlite(
+    "v3_regression_addon/retention.sqlite",
+    limit=50,
+)
+for record in records:
+    print(record.to_reflection_input())
+```
+
+The database reader only selects from the fixed `regression_experiments` table and opens the database with SQLite `mode=ro`. The JSON reader validates required fields, dataset fingerprint format, and finite numeric metrics.
+
+## Evidence handling
+
+Each imported experiment adds four provenance-tagged evidence statements to the metacognitive ledger: experiment identity, dataset dimensions/target, metrics, and SHA-256 fingerprint. Evidence confidence is deliberately initialized at 0.5; it is not inferred from a model score. The runtime's reflection describes reported metrics without claiming that the experiment has been reproduced.
+
+## Current boundaries
+
+- The connector currently supports the v3 regression report schema and regression SQLite table. Classification reports need a separately specified schema adapter.
+- It imports metadata and metrics only, not training data or serialized models.
+- A report is a record of a run, not independent verification that the run occurred as described.
+- Metrics are context-dependent; no threshold here declares a model good, fair, safe, or deployment-ready.
+- The runtime produces analysis only and never executes proposed actions.
+- Persistence of reflection output remains opt-in through the runtime journal.
+- Do not store secrets, credentials, private data, or raw personal records in reports or journals.
+
+## Tests
+
+```bash
+python -m unittest discover -s tests -v
+```
