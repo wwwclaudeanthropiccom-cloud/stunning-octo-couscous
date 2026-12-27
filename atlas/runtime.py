@@ -12,6 +12,7 @@ from dataclasses import asdict, dataclass
 from typing import Any
 
 from atlas.conscience import ActionProposal, ConscienceReview, InnerDialogue
+from atlas.experiments import ExperimentEvidenceConnector
 from atlas.metacognition import MetacognitiveLedger
 from atlas.reflection import (
     JournalEntry, JsonlJournal, Reflection, ReflectionEngine, ReflectionInput,
@@ -47,6 +48,18 @@ class AtlasRuntime:
         self.journal = journal
         self.reflection_engine = reflection_engine or ReflectionEngine()
         self.conscience = conscience or InnerDialogue()
+
+    def review_experiment(
+        self,
+        report_path: str,
+        action: ActionProposal | None = None,
+        *,
+        persist: bool = False,
+    ) -> AtlasRuntimeReport:
+        """Import a v3 regression JSON report and reflect on its recorded results."""
+        record = ExperimentEvidenceConnector.from_json_report(report_path)
+        ExperimentEvidenceConnector.attach_to_ledger(record, self.ledger)
+        return self.review(record.to_reflection_input(), action, persist=persist)
 
     def review(
         self,
