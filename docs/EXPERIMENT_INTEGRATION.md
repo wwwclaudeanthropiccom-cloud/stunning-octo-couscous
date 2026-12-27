@@ -28,17 +28,24 @@ print(report.to_dict())
 ## SQLite registry flow
 
 ```python
-from atlas.experiments import ExperimentEvidenceConnector
+from atlas.metacognition import MetacognitiveLedger
+from atlas.runtime import AtlasRuntime
 
 records = ExperimentEvidenceConnector.from_sqlite(
     "v3_regression_addon/retention.sqlite",
     limit=50,
 )
-for record in records:
-    print(record.to_reflection_input())
+runtime = AtlasRuntime(MetacognitiveLedger("Atlas"))
+reports = runtime.review_experiment_registry(
+    "v3_regression_addon/retention.sqlite", limit=50
+)
+for report in reports:
+    print(report.to_dict())
 ```
 
 The database reader only selects from the fixed `regression_experiments` table and opens the database with SQLite `mode=ro`. The JSON reader validates required fields, dataset fingerprint format, and finite numeric metrics.
+
+`AtlasRuntime.review_experiment_registry(path, limit=...)` is the integrated path: it reads the registry, attaches each row's evidence, and returns one reflection report per experiment. The source database is opened read-only; an empty registry returns an empty list. Each report snapshot shows the cumulative evidence imported up to that row.
 
 ## Evidence handling
 
