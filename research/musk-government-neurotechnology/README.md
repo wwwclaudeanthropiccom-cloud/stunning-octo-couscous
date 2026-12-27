@@ -8,6 +8,8 @@ Files:
 - aiq-phase-contract-review.md: source-grounded review of the publicly mirrored AIQ Phase LLC DoD OTA, including the unredacted scope, IL5/SECRET/TOP SECRET headings, redactions, disputed transaction lead, and prioritized records requests.
 - targeted-justice-dossier.md: a separately qualified review of Targeted Justice, the two alleged identity links, Arizona and federal litigation, and two differently numbered nonprofit records.
 - targeted-justice-evidence-ledger.csv: 20 structured records separating court findings, party allegations, organization-published statements, IRS-derived records, and unresolved leads.
+- targeted-individual-organizations-volunteer-review.md: cross-organization review of volunteer/recruitment language, participant-safety issues, the “one/two weeks” claim search, and unverified leads.
+- targeted-individual-organizations-volunteer-ledger.csv: structured source-by-source findings, including negative search results and limits.
 
 Scope note: This package distinguishes public evidence of Musk-linked national-security satellite/AI contracts from separate U.S. military neurotechnology research. It does not claim a demonstrated Musk-linked mind-control program. Classified and private records remain outside the public review.
 
