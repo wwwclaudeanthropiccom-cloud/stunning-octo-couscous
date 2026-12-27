@@ -133,7 +133,12 @@ These directories are community-maintained and may contain inactive, changed, or
 
 ### Result
 
-A two-week statement was found, but its meaning matters. Targeted Justice's July 29, 2025 Substack post says volunteers who quit within two weeks should not bother applying. It is a recruitment/retention expectation for volunteer work. It does **not** say that most volunteers are tortured, injured, die, or fail to survive two weeks. No source reviewed states that “most” volunteers do not last one or two weeks in that physical-survival sense. [ORG-25]
+There are now two distinct records that must not be conflated:
+
+- **Official organization wording:** Targeted Justice's July 29, 2025 Substack post says volunteers who quit within two weeks should not bother applying. This is a recruitment/retention expectation for volunteer work, not a physical-survival statement. [ORG-25]
+- **User's contemporaneous report of an earlier website page:** In a Justia question posted February 29, 2024, Douglas Shane Davis wrote that the Targeted Justice website said “MOST PEOPLE DO NOT MAKE IT 1 WEEK,” that he could opt out anytime, and that an attempt to contact the organization two days later returned “mailbox full.” Davis confirmed authorship and firsthand experience in this conversation. Justia displays the question under the location “Kalamazoo, MI” and does not publicly display the author's name; attribution to Davis is based on his direct confirmation here, not a name shown on the Justia page. This is a contemporaneous public account of what he says the website displayed, but the original page has not yet been recovered or independently authenticated. [ORG-29]
+
+The Justia wording does **not** establish that volunteers were physically harmed, died, or were exposed to an experiment. In context, the post describes an attempt to volunteer for research and then opt out. The mailbox-full message documents a reported communication failure; it does not establish why the mailbox was full or whether the organization intentionally blocked contact.
 
 ### Closest matches, carefully separated
 
@@ -144,7 +149,7 @@ A two-week statement was found, but its meaning matters. Targeted Justice's July
 | Targeted Individuals Association [ORG-03] | Asks for a 2–4 hour weekly volunteer commitment. | This is a time commitment for association work, not a survival claim. |
 | Targeted America [ORG-04] | A 2019 volunteer listing asks for 5–10 hours per week. | This is a workload estimate, not a two-week attrition or harm claim. |
 
-If the remembered wording came from a video, audio call, private group, deleted page, or a different phrase, it remains an open lead. A URL, screenshot, title, speaker name, or approximate year would materially narrow the search.
+The original Targeted Justice page containing the one-week wording remains unrecovered. The February 29, 2024 Justia post is a contemporaneous account of what Davis recalls seeing, not a copy of the original page. An archived URL, screenshot of that page, or page title would help authenticate the exact wording.
 
 ## Important distinction: recruitment claims versus evidence of a program
 
