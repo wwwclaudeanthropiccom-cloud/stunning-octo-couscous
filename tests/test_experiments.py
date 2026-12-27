@@ -36,7 +36,15 @@ class ExperimentConnectorTests(unittest.TestCase):
             result = runtime.review(record.to_reflection_input())
             self.assertIn("test_r2=0.82", result.reflection["initial_conclusion"])
             self.assertEqual(result.system_snapshot["evidence_count"], 4)
-            self.assertIn("dataset_sha256", " ".join(result.reflection["supporting_evidence"]))
+            self.assertIn("SHA-256", " ".join(result.reflection["supporting_evidence"]))
+
+    def test_runtime_convenience_method_imports_report(self):
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "report.json"
+            path.write_text(json.dumps(self.sample_report()), encoding="utf-8")
+            result = AtlasRuntime(MetacognitiveLedger("Atlas")).review_experiment(str(path))
+            self.assertIn("Experiment review: demo_rf", result.reflection["topic"])
+            self.assertEqual(result.system_snapshot["evidence_count"], 4)
 
     def test_json_report_rejects_non_finite_metrics(self):
         with tempfile.TemporaryDirectory() as temp:
