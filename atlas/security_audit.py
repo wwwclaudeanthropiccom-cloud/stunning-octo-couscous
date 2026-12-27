@@ -96,7 +96,7 @@ def audit_http(value, timeout=5.0, authorized_remote=False):
         headers={k.lower():v.strip() for k,v in h.items() if k.lower() in allowed}
         cookies=h.get_all("Set-Cookie",[]) if hasattr(h,"get_all") else []
         raw_final=response.geturl()
-        meta.update(final_url=safe_url(raw_final),status=int(response.status),headers=headers,
+        meta.update(final_url=safe_url(raw_final),status=int(getattr(response,"status",getattr(response,"code",0))),headers=headers,
                     set_cookie_count=len(cookies),redirects=[safe_url(x) for x in redirects.history])
         meta["body_bytes_sampled"]=len(response.read(MAX_BODY))
     finally: response.close()

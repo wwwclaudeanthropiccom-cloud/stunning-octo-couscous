@@ -15,7 +15,7 @@ from atlas.security_audit import (
 
 class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
-        self.send_response(200)
+        self.send_response(404 if self.path.startswith("/missing") else 200)
         self.send_header("Content-Type", "text/plain")
         self.send_header("Set-Cookie", "sessionid=DO_NOT_LEAK; Path=/")
         self.send_header("X-Debug-Token", "DO_NOT_PERSIST_HEADER")
@@ -63,6 +63,11 @@ class SecurityAuditTests(unittest.TestCase):
         self.assertNotIn("DO_NOT_LEAK", serialized)
         self.assertNotIn("DO_NOT_PERSIST_HEADER", serialized)
         self.assertNotIn("DO_NOT_PERSIST_QUERY", serialized)
+
+    def test_http_error_status_is_still_audited(self):
+        meta, findings = audit_http(f"http://127.0.0.1:{self.port}/missing")
+        self.assertEqual(meta["status"], 404)
+        self.assertTrue(any(x.finding_id == "CSP-MISSING" for x in findings))
 
     def test_http_api_blocks_remote_without_grant(self):
         with patch("atlas.security_audit.is_loopback_target", return_value=False):
