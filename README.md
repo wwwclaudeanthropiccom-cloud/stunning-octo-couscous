@@ -25,3 +25,7 @@ Atlas can import v3 regression JSON reports and read both the current `experimen
 ## Defensive security posture auditor
 
 Atlas now includes a dependency-free, authorization-gated HTTP/TCP posture auditor in [`atlas/security_audit.py`](atlas/security_audit.py). It defaults to loopback, uses low-impact GET and TCP connect checks, redacts cookie values and URL query strings from reports, and writes JSON/Markdown output. It is not an exploit framework or a substitute for an authorized professional penetration test. See [`docs/SECURITY_AUDIT.md`](docs/SECURITY_AUDIT.md).
+
+## OpenMinion brain integration
+
+Atlas can delegate language-model inference and session continuity to OpenMinion while retaining its own evidence ledger, reflection, and action screening. Install the optional dependency with `pip install -r requirements-openminion.txt`. See [docs/OPENMINION_BRAIN.md](docs/OPENMINION_BRAIN.md) and [examples/openminion_brain.py](examples/openminion_brain.py). The adapter explicitly exposes no model-callable tools; generated answers are not treated as evidence and Atlas never executes proposed actions.
