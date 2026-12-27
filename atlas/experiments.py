@@ -79,6 +79,7 @@ class ExperimentEvidenceConnector:
         "experiment_id", "dataset", "task", "model", "rows", "features",
         "target", "dataset_sha256", "metrics",
     }
+    ATLAS_TABLE = "experiments"
     REGRESSION_TABLE = "regression_experiments"
 
     @staticmethod
@@ -158,7 +159,7 @@ class ExperimentEvidenceConnector:
                     "SELECT name FROM sqlite_master WHERE type='table'"
                 ).fetchall()
             }
-            if "experiments" in tables:
+            if cls.ATLAS_TABLE in tables:
                 schema = "atlas"
                 rows = connection.execute(
                     "SELECT dataset, task, rows, features, target, metrics_json, "
