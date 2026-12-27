@@ -140,7 +140,11 @@ class ExperimentEvidenceConnector:
     def from_sqlite(
         cls, database: str | Path, *, limit: int = 100
     ) -> list[ExperimentRecord]:
-        """Read the known regression table using SQLite read-only mode."""
+        """Read either supported registry schema using SQLite read-only mode.
+
+        Current Atlas runs use the `experiments` table. The earlier v3
+        regression add-on uses `regression_experiments`; both are supported.
+        """
         if isinstance(limit, bool) or not isinstance(limit, int) or not 1 <= limit <= 1000:
             raise ValueError("limit must be an integer from 1 to 1000")
         db_path = Path(database).expanduser().resolve()
@@ -149,21 +153,31 @@ class ExperimentEvidenceConnector:
         uri = db_path.as_uri() + "?mode=ro"
         with sqlite3.connect(uri, uri=True) as connection:
             connection.row_factory = sqlite3.Row
-            exists = connection.execute(
-                "SELECT 1 FROM sqlite_master WHERE type='table' AND name=?",
-                (cls.REGRESSION_TABLE,),
-            ).fetchone()
-            if exists is None:
-                raise ValueError(f"Missing table: {cls.REGRESSION_TABLE}")
-            rows = connection.execute(
-                f"SELECT experiment_id, dataset_name, model_name, n_rows, "
-                f"n_features, target_name, test_mae, test_rmse, test_r2, "
-                f"cv_r2_mean, cv_r2_std, dataset_sha256, report_path "
-                f"FROM {cls.REGRESSION_TABLE} ORDER BY created_utc DESC LIMIT ?",
-                (limit,),
-            ).fetchall()
+            tables = {
+                row[0] for row in connection.execute(
+                    "SELECT name FROM sqlite_master WHERE type='table'"
+                ).fetchall()
+            }
+            if "experiments" in tables:
+                schema = "atlas"
+                rows = connection.execute(
+                    "SELECT dataset, task, rows, features, target, metrics_json, "
+                    "model_path, dataset_sha256 FROM experiments ORDER BY dataset LIMIT ?",
+                    (limit,),
+                ).fetchall()
+            elif cls.REGRESSION_TABLE in tables:
+                schema = "v3_regression"
+                rows = connection.execute(
+                    "SELECT experiment_id, dataset_name, model_name, n_rows, "
+                    "n_features, target_name, test_mae, test_rmse, test_r2, "
+                    "cv_r2_mean, cv_r2_std, dataset_sha256, report_path "
+                    f"FROM {cls.REGRESSION_TABLE} ORDER BY created_utc DESC LIMIT ?",
+                    (limit,),
+                ).fetchall()
+            else:
+                raise ValueError("Missing table: experiments or regression_experiments")
 
-        records = []
+        records: list[ExperimentRecord] = []
         for row in rows:
             fingerprint = row["dataset_sha256"]
             if not isinstance(fingerprint, str) or len(fingerprint) != 64:
@@ -172,30 +186,60 @@ class ExperimentEvidenceConnector:
                 int(fingerprint, 16)
             except ValueError as exc:
                 raise ValueError("Registry dataset_sha256 must be hexadecimal") from exc
-            metrics = {
-                "test_mae": row["test_mae"],
-                "test_rmse": row["test_rmse"],
-                "test_r2": row["test_r2"],
-                "cv_r2_mean": row["cv_r2_mean"],
-                "cv_r2_std": row["cv_r2_std"],
-            }
-            records.append(ExperimentRecord(
-                experiment_id=row["experiment_id"],
-                dataset=row["dataset_name"],
-                task="regression",
-                model=row["model_name"],
-                rows=int(row["n_rows"]),
-                features=int(row["n_features"]),
-                target=row["target_name"],
-                metrics=cls._finite_metrics(metrics),
-                dataset_sha256=fingerprint,
-                source=f"sqlite:{db_path}#{row['report_path']}",
-                limitations=(
-                    "Loaded from the experiment registry; report file was not independently re-run.",
-                ),
-            ))
-        return records
 
+            if schema == "atlas":
+                for field_name in ("dataset", "task", "target", "model_path"):
+                    if not isinstance(row[field_name], str) or not row[field_name].strip():
+                        raise ValueError(f"Registry {field_name} must be a non-empty string")
+                for field_name in ("rows", "features"):
+                    value = row[field_name]
+                    if isinstance(value, bool) or not isinstance(value, int) or value < 1:
+                        raise ValueError(f"Registry {field_name} must be a positive integer")
+                try:
+                    raw_metrics = json.loads(row["metrics_json"])
+                except (TypeError, json.JSONDecodeError) as exc:
+                    raise ValueError("Registry metrics_json must contain valid JSON") from exc
+                model = "RandomForestClassifier" if row["task"] == "classification" else "RandomForestRegressor" if row["task"] == "regression" else Path(row["model_path"]).stem
+                records.append(ExperimentRecord(
+                    experiment_id=row["dataset"],
+                    dataset=row["dataset"],
+                    task=row["task"],
+                    model=model,
+                    rows=row["rows"],
+                    features=row["features"],
+                    target=row["target"],
+                    metrics=cls._finite_metrics(raw_metrics),
+                    dataset_sha256=fingerprint.lower(),
+                    source=f"sqlite:{db_path}#experiments:{row['dataset']}",
+                    limitations=(
+                        "Loaded from the Atlas registry; stored metrics were not independently re-run.",
+                        "The registry identifies a Random Forest baseline, not a deployment guarantee.",
+                    ),
+                ))
+            else:
+                metrics = {
+                    "test_mae": row["test_mae"],
+                    "test_rmse": row["test_rmse"],
+                    "test_r2": row["test_r2"],
+                    "cv_r2_mean": row["cv_r2_mean"],
+                    "cv_r2_std": row["cv_r2_std"],
+                }
+                records.append(ExperimentRecord(
+                    experiment_id=row["experiment_id"],
+                    dataset=row["dataset_name"],
+                    task="regression",
+                    model=row["model_name"],
+                    rows=int(row["n_rows"]),
+                    features=int(row["n_features"]),
+                    target=row["target_name"],
+                    metrics=cls._finite_metrics(metrics),
+                    dataset_sha256=fingerprint.lower(),
+                    source=f"sqlite:{db_path}#{row['report_path']}",
+                    limitations=(
+                        "Loaded from the experiment registry; report file was not independently re-run.",
+                    ),
+                ))
+        return records
     @staticmethod
     def attach_to_ledger(record: ExperimentRecord, ledger: MetacognitiveLedger) -> None:
         for statement in record.evidence_statements():
