@@ -12,3 +12,10 @@ See [RECOVERY_STATUS.md](RECOVERY_STATUS.md) for provenance and outstanding file
 ## v3 regression extension
 
 A separate, tested regression add-on is available in [`v3_regression_addon/`](v3_regression_addon/). It adds Random Forest, Extra Trees, Ridge, and Histogram Gradient Boosting regression workflows with MAE/RMSE/R², cross-validation, dataset fingerprints, model serialization, JSON reports, and a SQLite experiment table. See its README for installation and integration notes.
+
+
+## Integrated Atlas runtime
+
+The integrated runtime in [`atlas/runtime.py`](atlas/runtime.py) composes the metacognitive ledger, structured reflection engine, and conscience-style action screening into one auditable review report. It supports opt-in JSONL journaling and never executes proposed actions. See [`docs/ATLAS_RUNTIME.md`](docs/ATLAS_RUNTIME.md) for the API, disposition meanings, privacy notes, and scientific limitations.
+
+The runtime's functional self-modeling and dialogue are not evidence of consciousness, sentience, or subjective experience. Integration tests are in `tests/test_runtime.py`.
