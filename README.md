@@ -8,11 +8,9 @@ Install dependencies with `pip install -r requirements.txt`, then run `python tr
 
 See [RECOVERY_STATUS.md](RECOVERY_STATUS.md) for provenance and outstanding files.
 
-
 ## v3 regression extension
 
 A separate, tested regression add-on is available in [`v3_regression_addon/`](v3_regression_addon/). It adds Random Forest, Extra Trees, Ridge, and Histogram Gradient Boosting regression workflows with MAE/RMSE/R², cross-validation, dataset fingerprints, model serialization, JSON reports, and a SQLite experiment table. See its README for installation and integration notes.
-
 
 ## Integrated Atlas runtime
 
@@ -20,7 +18,10 @@ The integrated runtime in [`atlas/runtime.py`](atlas/runtime.py) composes the me
 
 The runtime's functional self-modeling and dialogue are not evidence of consciousness, sentience, or subjective experience. Integration tests are in `tests/test_runtime.py`.
 
-
 ## Experiment registry integration
 
-Atlas can import v3 regression JSON reports and read both the current `experiments` SQLite table (classification and regression baselines) and the earlier `regression_experiments` table in read-only mode. Use `AtlasRuntime.review_experiment(report_path)` for one JSON report or `AtlasRuntime.review_experiment_registry(database_path)` to review all records from a SQLite registry. The integration tests exercise the current generated registry when it is present. See [`docs/EXPERIMENT_INTEGRATION.md`](docs/EXPERIMENT_INTEGRATION.md).
+Atlas can import v3 regression JSON reports and read both the current `experiments` SQLite table (classification and regression baselines) and the earlier `regression_experiments` table in read-only mode. Use `AtlasRuntime.review_experiment(report_path)` for one JSON report or `AtlasRuntime.review_experiment_registry(database_path)` to review all records from a SQLite registry. See [`docs/EXPERIMENT_INTEGRATION.md`](docs/EXPERIMENT_INTEGRATION.md).
+
+## Defensive security posture auditor
+
+Atlas now includes a dependency-free, authorization-gated HTTP/TCP posture auditor in [`atlas/security_audit.py`](atlas/security_audit.py). It defaults to loopback, uses low-impact GET and TCP connect checks, redacts cookie values and URL query strings from reports, and writes JSON/Markdown output. It is not an exploit framework or a substitute for an authorized professional penetration test. See [`docs/SECURITY_AUDIT.md`](docs/SECURITY_AUDIT.md).
