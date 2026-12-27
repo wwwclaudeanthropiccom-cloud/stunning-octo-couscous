@@ -171,3 +171,10 @@ The 2019 Arizona EIN page reports a postcard filing, which contains no detailed 
 This is a public-source research snapshot, not a legal opinion and not a complete court-record search. The 2020 amended complaint is a party-hosted copy; the official docket and disposition have not been confirmed. The Arizona Supreme Court agenda is not a final order. The 2025 Arizona appellate decision is unpublished and expressly non-precedential except as Arizona Rule 111(c) permits. ProPublica's summaries are IRS-derived but may be incomplete or stale. Website pages can change; preserve dated copies and compare them with corporate and court records.
 
 Most importantly, the existence of lawsuits, nonprofit filings, aliases alleged in a complaint, and an organization's own statements does not prove criminal conduct, government targeting, or directed-energy activity by any named person or entity. The dossier records what the documents say and what remains unverified.
+
+
+## 10. Targeted Justice's publication of Hendricus G. Loos patents
+
+A separate public-web review found a direct publication link between Targeted Justice and three Loos patents: US 5,935,054 and US 6,017,302 are listed on its V2K page; US 6,506,148 is highlighted in a Latest News entry dated 9 March 2021. This documents that Targeted Justice circulated these patent disclosures as part of its public V2K/nervous-system-manipulation material. It does **not** establish patent ownership, collaboration with Loos, independent validation, or government/police deployment. The three patents describe different proposed modalities (magnetic, acoustic, and monitor-associated electromagnetic fields) and should not be treated as one demonstrated system.
+
+See [Targeted Justice and the Hendricus G. Loos patents](targeted-justice-loos-patent-links.md) for the patent-by-patent comparison, source links, evidence grades, and follow-up records. The V2K page's broader claims about CIA activity, cell towers, satellite transmission, and mass targeting remain organization-published claims, not independently substantiated by these patents.
