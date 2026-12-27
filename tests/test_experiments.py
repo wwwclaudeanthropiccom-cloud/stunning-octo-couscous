@@ -76,6 +76,32 @@ class ExperimentConnectorTests(unittest.TestCase):
             with sqlite3.connect(path) as db:
                 self.assertEqual(db.execute("SELECT COUNT(*) FROM regression_experiments").fetchone()[0], 1)
 
+    def test_runtime_reviews_all_sqlite_registry_rows(self):
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "retention.sqlite"
+            with sqlite3.connect(path) as db:
+                db.execute("""CREATE TABLE regression_experiments (
+                    experiment_id TEXT, created_utc TEXT, dataset_name TEXT,
+                    dataset_source TEXT, model_name TEXT, n_rows INTEGER,
+                    n_features INTEGER, target_name TEXT, test_mae REAL,
+                    test_rmse REAL, test_r2 REAL, cv_r2_mean REAL,
+                    cv_r2_std REAL, dataset_sha256 TEXT, model_path TEXT,
+                    report_path TEXT)""")
+                for name, score in (("newer", 0.91), ("older", 0.72)):
+                    db.execute("""INSERT INTO regression_experiments VALUES
+                        (?, ?, 'Demo', 'local.csv', 'Ridge', 20, 3, 'y',
+                         0.4, 0.6, ?, 0.75, 0.02, ?, 'model.joblib', 'report.json')""",
+                        (name, name, score, "c" * 64))
+            runtime = AtlasRuntime(MetacognitiveLedger("Atlas"))
+            reports = runtime.review_experiment_registry(str(path), limit=2)
+            self.assertEqual(len(reports), 2)
+            self.assertIn("newer", reports[0].reflection["topic"])
+            self.assertIn("older", reports[1].reflection["topic"])
+            self.assertEqual(reports[0].system_snapshot["evidence_count"], 4)
+            self.assertEqual(reports[1].system_snapshot["evidence_count"], 8)
+            self.assertTrue(all(not report.execution_performed for report in reports))
+            with sqlite3.connect(path) as db:
+                self.assertEqual(db.execute("SELECT COUNT(*) FROM regression_experiments").fetchone()[0], 2)
     def test_sqlite_missing_table_fails_clearly(self):
         with tempfile.TemporaryDirectory() as temp:
             path = Path(temp) / "empty.sqlite"
