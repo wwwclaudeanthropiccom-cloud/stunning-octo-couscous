@@ -10,9 +10,9 @@
 
 1. **No organization page reviewed in this research pass explicitly asks people to volunteer to be tortured, physically harmed, or subjected to involuntary experimentation.** The public volunteer calls that were located primarily seek advocacy, legal research, website/social-media work, fundraising, podcasting, technical/medical expertise, local networking, witness statements, and support-group work.
 
-2. **No verifiable source was located for the specific claim that “most people do not last a week” or “two weeks” after volunteering.** Exact-phrase and variant searches did not surface a reliable organization statement or a traceable underlying dataset. This is a negative search result, not proof that the phrase has never appeared anywhere online.
+2. **A direct two-week volunteer-retention statement was located on Targeted Justice's Substack.** In “Are you a Whistleblower?” (July 29, 2025), the organization asks: “Are you going to quit within 2 weeks, because your ‘dog is sick?’ Don’t bother.” It then asks prospective volunteers to email the organization with “Volunteer” in the subject line and says they must be serious about “shutting down the program.” This is a real two-week commitment/attrition statement. It does **not** say most volunteers fail to survive two weeks, nor does it ask them to undergo torture or physical harm. [ORG-25]
 
-3. **Two nearby but materially different statements did appear:**
+3. **Two nearby but materially different statements also appeared:**
    - In a February 21, 2024 interview, Targeted Justice attorney Ana Toledo asserted that 75% of people supposedly on the alleged program were not tortured enough to recognize it. The interview provides no sampling method, denominator, source data, or independent corroboration. This is a spokesperson's assertion, not a measured statistic and not a claim about volunteers surviving one or two weeks. [ORG-11]
    - A 2016 press release about former U.S. Navy officer David Voigts quotes him as saying he intentionally got himself “drafted into the program” to understand it and help shut it down. This is an individual's reported claim, not an organization recruiting volunteers and not independent evidence that the alleged program exists. [ORG-12]
 
@@ -101,11 +101,15 @@ Its testimony page asks people who want a story published to provide a full name
 
 ### 8. Targeted Justice (US)
 
-**Public volunteer calls:** Yes. Its published materials invite volunteers for podcasting, conference calls, social-media sharing, digital advocacy, and other special projects. A 2024 interview with attorney Ana Toledo also encourages the public to get involved and share the organization's content. [ORG-20, ORG-21]
+**Public volunteer calls:** Yes. Its published materials invite volunteers for podcasting, conference calls, social-media sharing, digital advocacy, local groups, government relations, and other special projects. A 2024 interview with attorney Ana Toledo also encourages the public to get involved and share the organization's content. [ORG-20, ORG-21, ORG-25]
 
-**Torture-volunteer finding:** No request for volunteers to undergo torture or physical harm was found in the pages and interview reviewed. The calls located concern advocacy and communications.
+**Two-week wording:** In “Are you a Whistleblower?” (July 29, 2025), Targeted Justice asks: “Are you going to quit within 2 weeks, because your ‘dog is sick?’ Don’t bother.” The same section asks volunteers to email TJustice2@proton.me with “Volunteer” in the subject line. This indicates a stated expectation of at least two weeks' commitment and disparages volunteers who quit sooner. It is not a claim that most volunteers do not last two weeks, and it is not a request to undergo torture or physical exposure. [ORG-25]
 
-**Related “most people” statement:** In the February 21, 2024 interview, Toledo asserted that 75% of people supposedly in the alleged program were not tortured enough to know they were in it. The transcript gives no data source or method for that percentage. This is a notable published claim, but it is not evidence that a program exists and it is not the one-week/two-week volunteer-survival claim. [ORG-11]
+**Torture-volunteer finding:** No request for volunteers to undergo torture or physical harm was found in the pages reviewed. The calls located concern advocacy, communications, and organizing.
+
+**Related “most people” statement:** In the February 21, 2024 interview, Toledo asserted that 75% of people supposedly in the alleged program were not tortured enough to know they were in it. The transcript gives no data source or method for that percentage. This is a notable published claim, but it is not evidence that a program exists and it is not a volunteer survival statistic. [ORG-11]
+
+**Additional current safety issue:** On the Substack homepage, a December 27, 2026 post titled “Important Discovery on Body Implants” recommends using an ordinary ultrasonic dental plaque cleaner on skin behind and around the ears and on the neck, claiming it can reveal implants through a ringing sound. The post labels itself “opinions of Targeted Justice” and says to consult a doctor, but still says “We encourage you to try it.” FDA device records and federal device regulations describe ultrasonic scalers as dental-cleaning tools intended to remove calculus from teeth—not as implant detectors. A manufacturer manual warns against soft-tissue contact and states it can cause burns. This recommendation is unsupported and potentially harmful; do not try it on skin. [ORG-26, ORG-27, ORG-28]
 
 ### 9. Gangstalking Research Study (GRS) — academic interview project
 
@@ -129,7 +133,7 @@ These directories are community-maintained and may contain inactive, changed, or
 
 ### Result
 
-No reliable organization page, official volunteer notice, published policy, or traceable research dataset was found saying that most volunteers who enter an alleged torture program fail to last one or two weeks.
+A two-week statement was found, but its meaning matters. Targeted Justice's July 29, 2025 Substack post says volunteers who quit within two weeks should not bother applying. It is a recruitment/retention expectation for volunteer work. It does **not** say that most volunteers are tortured, injured, die, or fail to survive two weeks. No source reviewed states that “most” volunteers do not last one or two weeks in that physical-survival sense. [ORG-25]
 
 ### Closest matches, carefully separated
 
@@ -198,6 +202,10 @@ A useful follow-up evidence test for any apparent recruitment notice is:
 - **ORG-22 — Gangstalking Research Study, recruitment and methodology page:** https://www.gangstalked.org/GRS
 - **ORG-23 — Institute for Strategic Dialogue, “Gangstalking and Targeted Individuals” (Aug. 28, 2024):** https://www.isdglobal.org/isd-explainer/gangstalking-and-targeted-individuals/
 - **ORG-24 — PubMed, “Phenomenological, Diagnostic, and Forensic Aspects of Gangstalking and Targeted Individuals” (Sep. 18, 2026):** https://pubmed.ncbi.nlm.nih.gov/42716786/
+- **ORG-25 — Targeted Justice Substack, “Are you a Whistleblower?” (July 29, 2025), volunteer section:** https://targetedjustice.substack.com/p/are-you-a-whistleblower
+- **ORG-26 — Targeted Justice Substack, “Important Discovery on Body Implants” (published Dec. 27, 2026; page says it is the organization's opinion):** https://targetedjustice.substack.com/p/important-discovery-on-body-implants
+- **ORG-27 — FDA 510(k) record, ultrasonic scaler indication for use:** https://www.accessdata.fda.gov/cdrh_docs/pdf5/K051910.pdf
+- **ORG-28 — Sonus II ultrasonic dental scaler instruction manual, soft-tissue warning:** https://www.manuallib.com/download/2023-10-18/Sonus%20II%20Ultrasonic%20Dental%20Scaler%20Instruction%20Manual.pdf_1697586267.2607017.pdf
 
 ## Limitations and update policy
 
