@@ -9,7 +9,8 @@ from atlas.agent_safety import ApprovalStore, UntrustedContent
 class ApprovalStoreTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
-        self.store = ApprovalStore(Path(self.temp.name) / "approvals.sqlite3")
+        self.path = Path(self.temp.name) / "approvals.sqlite3"
+        self.store = ApprovalStore(self.path)
 
     def tearDown(self):
         self.temp.cleanup()
@@ -53,7 +54,15 @@ class ApprovalStoreTests(unittest.TestCase):
         with self.assertRaises(PermissionError):
             self.store.consume(approval, tool="delete", arguments={"id": 7})
 
-    def test_rejection_and_expiry_block_execution(self):
+    def test_decisions_survive_store_reopen(self):
+        approval = self.store.request(tool="publish", arguments={"id": 7})
+        self.store.decide(approval, approved=True, decided_by="reviewer")
+        reopened = ApprovalStore(self.path)
+        self.assertEqual(reopened.get(approval)["status"], "approved")
+        reopened.consume(approval, tool="publish", arguments={"id": 7})
+        self.assertEqual(self.store.get(approval)["status"], "consumed")
+
+    def test_rejection_blocks_execution(self):
         approval = self.store.request(tool="publish", arguments={"id": 7})
         self.store.decide(approval, approved=False, decided_by="reviewer", note="not allowed")
         with self.assertRaises(PermissionError):

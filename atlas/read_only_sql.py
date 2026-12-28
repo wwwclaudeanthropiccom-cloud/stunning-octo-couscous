@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import sqlite3
+import time
 from pathlib import Path
 from typing import Any
 
@@ -41,6 +42,7 @@ def query_read_only(
     db = sqlite3.connect(uri, uri=True, timeout=timeout_seconds)
     db.row_factory = sqlite3.Row
     db.execute("PRAGMA query_only=ON")
+    deadline = time.monotonic() + timeout_seconds
 
     def authorize(action: int, arg1: str | None, arg2: str | None,
                   database: str | None, trigger: str | None) -> int:
@@ -49,8 +51,7 @@ def query_read_only(
         return sqlite3.SQLITE_DENY
 
     db.set_authorizer(authorize)
-    deadline_steps = max(1, int(timeout_seconds * 100_000))
-    db.set_progress_handler(lambda: 1 if deadline_steps <= 0 else 0, 1000)
+    db.set_progress_handler(lambda: 1 if time.monotonic() >= deadline else 0, 1000)
     try:
         cursor = db.execute(sql)
         columns = [item[0] for item in (cursor.description or [])]
