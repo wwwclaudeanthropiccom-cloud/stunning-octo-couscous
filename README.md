@@ -24,7 +24,19 @@ Atlas can import v3 regression JSON reports and read both the current `experimen
 
 ## Defensive security posture auditor
 
-Atlas now includes a dependency-free, authorization-gated HTTP/TCP posture auditor in [`atlas/security_audit.py`](atlas/security_audit.py). It defaults to loopback, uses low-impact GET and TCP connect checks, redacts cookie values and URL query strings from reports, and writes JSON/Markdown output. It is not an exploit framework or a substitute for an authorized professional penetration test. See [`docs/SECURITY_AUDIT.md`](docs/SECURITY_AUDIT.md).
+Atlas includes a dependency-free, authorization-gated HTTP/TCP posture auditor in [`atlas/security_audit.py`](atlas/security_audit.py). It defaults to loopback, uses low-impact GET and TCP connect checks, redacts cookie values and URL query strings from reports, and writes JSON/Markdown output. It is not an exploit framework or a substitute for an authorized professional penetration test. See [`docs/SECURITY_AUDIT.md`](docs/SECURITY_AUDIT.md).
+
+## Agent safety integration
+
+Selected defensive patterns from the xAI Cookbook are implemented natively in Atlas:
+
+- `atlas/agent_safety.py`: source-labelled untrusted content, durable exact-action approvals, expiry, single-use consumption, and a hash-chained audit log.
+- `atlas/kernel.py`: explicit tool registry and per-phase allowlists; side effects require a human approval bound to the exact tool, arguments, and destination.
+- `atlas/read_only_sql.py`: read-only SQLite access enforced by the SQLite authorizer, with row, result-size, and execution-time limits.
+
+See [`docs/AGENT_KERNEL.md`](docs/AGENT_KERNEL.md) for the security model and migration path. The previous tool-name-only `approved_tools` grant is intentionally removed; it was too broad to represent informed consent. Tests are in `tests/test_agent_safety.py`, `tests/test_kernel.py`, and `tests/test_read_only_sql.py`.
+
+The upstream cookbook remains separately licensed and is not copied into Atlas. See [`docs/INTEGRATIONS/XAI_COOKBOOK.md`](docs/INTEGRATIONS/XAI_COOKBOOK.md). Atlas does not require the Grok SDK for these native safety controls.
 
 ## OpenMinion brain integration
 

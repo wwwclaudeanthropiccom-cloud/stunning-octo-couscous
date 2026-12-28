@@ -1,13 +1,10 @@
-"""A small, permission-aware execution kernel for Atlas.
-
-This module does not call an LLM or execute arbitrary code. Higher-level
-reasoning systems may propose plans, but only explicitly registered tools
-can run, and side-effecting tools require an explicit approval grant.
-"""
+"""Permission-aware execution kernel with exact-action human approvals."""
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Any, Callable, Mapping
+from typing import Any, Callable, Mapping, Sequence
+
+from atlas.agent_safety import ApprovalStore, canonical_json
 
 
 class ToolNotFoundError(LookupError):
@@ -15,7 +12,11 @@ class ToolNotFoundError(LookupError):
 
 
 class ApprovalRequiredError(PermissionError):
-    """Raised when a side-effecting tool lacks an approval grant."""
+    """Raised when an exact, current, single-use approval is missing."""
+
+
+class ToolPolicyError(PermissionError):
+    """Raised when a tool is not permitted in the current task phase."""
 
 
 @dataclass(frozen=True)
@@ -41,10 +42,11 @@ class ExecutionResult:
 
 
 class ToolRegistry:
-    """Explicit allowlist of callable tools; no dynamic imports or eval."""
+    """Explicit tool allowlist. Authorization is enforced outside the model."""
 
-    def __init__(self) -> None:
+    def __init__(self, approval_store: ApprovalStore | None = None) -> None:
         self._tools: dict[str, ToolSpec] = {}
+        self.approval_store = approval_store
 
     def register(self, spec: ToolSpec) -> None:
         if not spec.name or spec.name in self._tools:
@@ -62,15 +64,29 @@ class ToolRegistry:
         self,
         step: PlanStep,
         *,
-        approved_tools: frozenset[str] = frozenset(),
+        allowed_tools: frozenset[str] | None = None,
+        approval_id: str | None = None,
+        destination: str = "",
     ) -> ExecutionResult:
         spec = self._tools.get(step.tool)
         if spec is None:
             raise ToolNotFoundError(f"Tool is not registered: {step.tool}")
-        if spec.side_effecting and spec.name not in approved_tools:
-            raise ApprovalRequiredError(
-                f"Explicit approval is required before running: {spec.name}"
-            )
+        if allowed_tools is not None and spec.name not in allowed_tools:
+            raise ToolPolicyError(f"Tool is not allowed in this task phase: {spec.name}")
+        if not isinstance(step.arguments, Mapping):
+            raise ValueError("Tool arguments must be a JSON object")
+        # Reject unserializable values and NaN/Infinity before any tool sees them.
+        canonical_json(dict(step.arguments))
+        if spec.side_effecting:
+            if self.approval_store is None or not approval_id:
+                raise ApprovalRequiredError("An exact-action human approval is required")
+            try:
+                self.approval_store.consume(
+                    approval_id, tool=spec.name, arguments=dict(step.arguments),
+                    destination=destination,
+                )
+            except (KeyError, PermissionError, ValueError) as exc:
+                raise ApprovalRequiredError(str(exc)) from exc
         try:
             output = spec.function(dict(step.arguments))
         except Exception as exc:
@@ -85,12 +101,20 @@ def execute_plan(
     steps: list[PlanStep],
     registry: ToolRegistry,
     *,
-    approved_tools: frozenset[str] = frozenset(),
+    allowed_tools_by_step: Sequence[frozenset[str]] | None = None,
 ) -> list[ExecutionResult]:
-    """Execute a plan in order, stopping on policy errors or tool failures."""
+    """Execute in order, stopping on policy errors or tool failures.
+
+    Side-effecting steps are intentionally not auto-approved by this helper.
+    A caller must obtain a separately recorded approval and execute that step
+    with its approval ID.
+    """
+    if allowed_tools_by_step is not None and len(allowed_tools_by_step) != len(steps):
+        raise ValueError("allowed_tools_by_step must match the number of steps")
     results: list[ExecutionResult] = []
-    for step in steps:
-        result = registry.execute(step, approved_tools=approved_tools)
+    for index, step in enumerate(steps):
+        allowed = allowed_tools_by_step[index] if allowed_tools_by_step is not None else None
+        result = registry.execute(step, allowed_tools=allowed)
         results.append(result)
         if result.status != "success":
             break
