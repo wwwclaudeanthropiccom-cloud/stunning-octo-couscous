@@ -6,6 +6,7 @@ permission; the host application creates and consumes approvals.
 from __future__ import annotations
 
 import hashlib
+from contextlib import closing
 import json
 import math
 import sqlite3
@@ -73,7 +74,7 @@ class ApprovalStore:
         return db
 
     def _initialize(self) -> None:
-        with self._connect() as db:
+        with closing(self._connect()) as db:
             db.execute("""
                 CREATE TABLE IF NOT EXISTS approvals (
                     approval_id TEXT PRIMARY KEY,
@@ -128,7 +129,7 @@ class ApprovalStore:
         digest = action_digest(tool, arguments, destination)
         approval_id = str(uuid.uuid4())
         now = time.time()
-        with self._connect() as db:
+        with closing(self._connect()) as db:
             db.execute("BEGIN IMMEDIATE")
             db.execute(
                 "INSERT INTO approvals VALUES(?,?,?,?,?,'pending',?,?,NULL,NULL,NULL,NULL)",
@@ -144,7 +145,7 @@ class ApprovalStore:
     ) -> None:
         if not decided_by.strip():
             raise ValueError("decided_by is required")
-        with self._connect() as db:
+        with closing(self._connect()) as db:
             db.execute("BEGIN IMMEDIATE")
             row = db.execute(
                 "SELECT * FROM approvals WHERE approval_id=?", (approval_id,)
@@ -177,7 +178,7 @@ class ApprovalStore:
         destination: str = "",
     ) -> None:
         digest = action_digest(tool, arguments, destination)
-        with self._connect() as db:
+        with closing(self._connect()) as db:
             db.execute("BEGIN IMMEDIATE")
             row = db.execute(
                 "SELECT * FROM approvals WHERE approval_id=?", (approval_id,)
@@ -211,7 +212,7 @@ class ApprovalStore:
             db.commit()
 
     def get(self, approval_id: str) -> dict[str, Any] | None:
-        with self._connect() as db:
+        with closing(self._connect()) as db:
             row = db.execute(
                 "SELECT approval_id,tool,arguments_json,destination,action_hash,status,"
                 "created_at,expires_at,decided_at,decided_by,decision_note,consumed_at "
@@ -224,7 +225,7 @@ class ApprovalStore:
         return result
 
     def audit_events(self) -> list[dict[str, Any]]:
-        with self._connect() as db:
+        with closing(self._connect()) as db:
             rows = db.execute(
                 "SELECT sequence,occurred_at,event_json,previous_hash,event_hash "
                 "FROM audit_events ORDER BY sequence"
